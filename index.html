@@ -917,44 +917,77 @@
 #verifyEmailDialog button:disabled { opacity:.5;cursor:default; }
 @media(prefers-reduced-motion:reduce){#verifyEmailDialog[open]{animation:none}}
 </style>
+<style>
+#auth-screen {color-scheme:light; background:#fafafa!important; font-family:inherit!important;}
+#auth-screen > div {max-width:420px!important;padding:36px!important;border-radius:28px!important;animation:authEnter .38s ease-out both;}
+#auth-screen input {font-size:16px;min-height:50px;transition:border-color .2s,box-shadow .2s;}
+#auth-screen input:focus {border-color:#222!important;box-shadow:0 0 0 3px #0000000d;}
+#auth-screen button:focus-visible {outline:2px solid #777;outline-offset:3px;}
+#auth-screen button:disabled {opacity:.55;cursor:wait!important;}
+#auth-screen #auth-submit-btn {min-height:50px;}
+#auth-screen #auth-submit-btn:hover:not(:disabled) {background:#303030!important;}
+#auth-screen #auth-message {color:#525252!important;}
+#verifyEmailDialog,#forgotPasswordDialog,#resetPasswordDialog {color-scheme:light;--panel:#fff;--panel-2:#f5f5f5;--text:#171717;--muted:#666;--border:#ddd;--accent:#111;--accent-hover:#eee;background:#fff;color:#171717;border:1px solid #e5e5e5;box-shadow:0 20px 70px #0002;}
+:is(#verifyEmailDialog,#forgotPasswordDialog,#resetPasswordDialog) .button:not(.secondary) {background:#111!important;color:white!important;border:0;}
+:is(#verifyEmailDialog,#forgotPasswordDialog,#resetPasswordDialog) .button.secondary {background:#f5f5f5!important;color:#111!important;border:1px solid #ddd;}
+:is(#verifyEmailDialog,#forgotPasswordDialog,#resetPasswordDialog) input {background:#fafafa!important;color:#111!important;border:1px solid #ddd!important;font-size:16px;}
+@keyframes authEnter {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#auth-screen > div{padding:24px!important;}}
+@media(prefers-reduced-motion:reduce){#auth-screen > div{animation:none;}}
+</style>
+<style id="light-period-filter-fix">
+html[data-theme="light"] body .main select#incomeMonthFilter,
+html[data-theme="light"] body .main select#expenseMonthFilter {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: var(--text) !important;
+  border-color: #e2e8f0;
+  color-scheme: light;
+}
+html[data-theme="light"] select#incomeMonthFilter option,
+html[data-theme="light"] select#expenseMonthFilter option {
+  background: #ffffff !important;
+  color: var(--text) !important;
+}
+</style>
 </head>
 <body>
 <!-- Экран входа -->
-<div id="auth-screen" style="display: flex; position: fixed; inset: 0; background: #080c09; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; color: white; padding: 20px; font-family: Arial, Helvetica, sans-serif;">
-    <div style="background: #101812; border: 1px solid #275f3a; padding: 30px; border-radius: 24px; width: 100%; max-width: 380px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);">
+<div id="auth-screen" style="display: flex; position: fixed; inset: 0; background: #ffffff; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; color: #171717; padding: 20px; font-family: Arial, Helvetica, sans-serif;">
+    <div style="background: #ffffff; border: 1px solid #e5e5e5; padding: 30px; border-radius: 24px; width: 100%; max-width: 380px; box-shadow: 0 20px 60px rgba(0,0,0,0.06);">
         
         <div style="text-align: center; margin-bottom: 25px;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: #173320; border-radius: 15px; border: 1px solid #48e184; margin-bottom: 15px;">
-                <span style="color: #48e184; font-size: 24px;">✦</span>
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: #111111; border-radius: 15px; border: 1px solid #111111; margin-bottom: 15px;">
+                <span style="color: #ffffff; font-size: 24px;">✦</span>
             </div>
-            <h2 style="color: #48e184; font-size: 26px; margin: 0; font-weight: 800;">МОИ ФИНАНСЫ</h2>
-            <p style="color: #97a89b; font-size: 14px; margin-top: 5px;">С возвращением!</p>
+            <h2 style="color: #111111; font-size: 26px; margin: 0; font-weight: 800;">МОИ ФИНАНСЫ</h2>
+            <p style="color: #737373; font-size: 14px; margin-top: 5px;">С возвращением!</p>
         </div>
 
-        <div style="display: flex; background: #080d09; border-radius: 12px; padding: 5px; margin-bottom: 20px;">
-            <button id="tab-login" onclick="switchAuthTab('login')" style="flex: 1; padding: 10px; border: none; border-radius: 8px; background: #48e184; color: #080c09; font-weight: bold; cursor: pointer; transition: 0.3s;">Вход</button>
-            <button id="tab-register" onclick="switchAuthTab('register')" style="flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent; color: #97a89b; font-weight: bold; cursor: pointer; transition: 0.3s;">Регистрация</button>
+        <div style="display: flex; background: #f4f4f4; border-radius: 12px; padding: 5px; margin-bottom: 20px;">
+            <button id="tab-login" onclick="switchAuthTab('login')" style="flex: 1; padding: 10px; border: none; border-radius: 8px; background: #111111; color: #ffffff; font-weight: bold; cursor: pointer; transition: 0.3s;">Вход</button>
+            <button id="tab-register" onclick="switchAuthTab('register')" style="flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent; color: #737373; font-weight: bold; cursor: pointer; transition: 0.3s;">Регистрация</button>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 15px;">
             <div style="position: relative;">
-                <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #97a89b;">✉</span>
-                <input id="auth-email" type="email" placeholder="Email" style="width: 100%; padding: 14px 14px 14px 40px; border-radius: 12px; border: 1px solid #36513d; background: #080d09; color: white; outline: none; box-sizing: border-box;">
+                <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #737373;">✉</span>
+                <input id="auth-email" type="email" autocomplete="email" aria-label="Электронная почта" placeholder="Email" style="width: 100%; padding: 14px 14px 14px 40px; border-radius: 12px; border: 1px solid #dedede; background: #f4f4f4; color: #171717; outline: none; box-sizing: border-box;">
             </div>
             <div style="position: relative;">
-                <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #97a89b;">🔒</span>
-                <input id="auth-password" type="password" placeholder="Пароль" style="width: 100%; padding: 14px 14px 14px 40px; border-radius: 12px; border: 1px solid #36513d; background: #080d09; color: white; outline: none; box-sizing: border-box;">
+                <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #737373;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                <input id="auth-password" type="password" autocomplete="current-password" aria-label="Пароль" placeholder="Пароль" style="width: 100%; padding: 14px 14px 14px 40px; border-radius: 12px; border: 1px solid #dedede; background: #f4f4f4; color: #171717; outline: none; box-sizing: border-box;">
             </div>
             <div style="text-align: right; margin-top: 8px; margin-bottom: 10px;">
-                <button onclick="openForgotPasswordDialog(this)" type="button" style="background: none; border: none; color: #97a89b; font-size: 13px; cursor: pointer; text-decoration: underline;">Забыли пароль?</button>
+                <button onclick="openForgotPasswordDialog(this)" type="button" style="background: none; border: none; color: #737373; font-size: 13px; cursor: pointer; text-decoration: underline;">Забыли пароль?</button>
             </div>
         </div>
 
-        <button onclick="handleAuthAction()" id="auth-submit-btn" style="width: 100%; padding: 15px; margin-top: 25px; background: #48e184; color: #080c09; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s;">Войти</button>
+        <button onclick="handleAuthAction()" id="auth-submit-btn" style="width: 100%; padding: 15px; margin-top: 25px; background: #111111; color: #ffffff; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s;">Войти</button>
 
-        <p id="auth-message" style="color: #ff6e7a; font-size: 13px; margin-top: 15px; min-height: 18px; text-align: center;"></p>
-            <div style="text-align: center; margin-top: 25px; font-size: 12px; color: #97a89b; letter-spacing: 0.5px;">
-            Made by Kirill Kuvardin
+        <p id="auth-message" role="status" aria-live="polite" style="color: #ff6e7a; font-size: 13px; margin-top: 15px; min-height: 18px; text-align: center;"></p>
+            <div style="text-align: center; margin-top: 25px; font-size: 12px; color: #737373; letter-spacing: 0.5px;">
+            МОИ ФИНАНСЫ
         </div>
       </div>
 </div>
@@ -1233,7 +1266,7 @@
             <button class="analytics-tab" data-analytics-tab="advice" type="button">Рекомендации</button>
           </div>
           <div id="analyticsPanel" aria-live="polite"></div>
-          <article class="card" style="margin-bottom:16px;"><h2 class="card-title" style="gap:10px;flex-wrap:wrap"><span>Финансовая сводка</span><label style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px">Советы по счёту <select id="digestAccountSelect" aria-label="Счёт для советов ИИ" style="max-width:100%;min-width:130px"></select></label><button class="button secondary" type="button" id="refreshDigestButton" style="margin-left:auto;font-size:12px">Обновить анализ ИИ</button></h2><div id="digestContent"><div class="empty">ИИ автоматически подготовит три персональных совета на неделю.</div></div></article>
+          <article class="card" style="margin-bottom:16px;"><h2 class="card-title" style="gap:10px;flex-wrap:wrap"><span>Финансовая сводка</span><label style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px">Советы по счёту (20 в сутки) <select id="digestAccountSelect" aria-label="Счёт для советов ИИ" style="max-width:100%;min-width:130px"></select></label><button class="button secondary" type="button" id="refreshDigestButton" style="margin-left:auto;font-size:12px">Обновить анализ ИИ</button></h2><div id="digestContent"><div class="empty">ИИ автоматически подготовит три персональных совета на неделю.</div></div></article>
         </section>
 
 
@@ -1248,7 +1281,7 @@
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
           <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button class="button" style="width: 100%;">Выбрать</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button class="button" style="width: 100%;">Выбрать</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 30%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button class="button" style="width: 100%;">Выбрать</button></article></div>
-          <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>ИИ-ассистент для персональных советов по финансам</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
+          <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки</li><li>Персональные ИИ-советы — 20 в сутки (отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
           <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный тариф 7 дней, после его окончания вам придёт уведомление, что нужно оплатить подписку.</p>
         </section>
 
@@ -1559,21 +1592,22 @@
 
     window.switchAuthTab = function(mode) {
         authMode = mode;
+        document.getElementById('auth-password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
         const tabLogin = document.getElementById('tab-login');
         const tabRegister = document.getElementById('tab-register');
         const submitBtn = document.getElementById('auth-submit-btn');
 
         if (mode === 'login') {
-            tabLogin.style.background = '#48e184';
-            tabLogin.style.color = '#080c09';
+            tabLogin.style.background = '#111111';
+            tabLogin.style.color = '#ffffff';
             tabRegister.style.background = 'transparent';
-            tabRegister.style.color = '#97a89b';
+            tabRegister.style.color = '#737373';
             submitBtn.textContent = t("Войти");
         } else {
-            tabRegister.style.background = '#48e184';
-            tabRegister.style.color = '#080c09';
+            tabRegister.style.background = '#111111';
+            tabRegister.style.color = '#ffffff';
             tabLogin.style.background = 'transparent';
-            tabLogin.style.color = '#97a89b';
+            tabLogin.style.color = '#737373';
             submitBtn.textContent = t("Создать аккаунт");
         }
         document.getElementById('auth-message').textContent = '';
