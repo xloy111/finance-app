@@ -1481,7 +1481,8 @@ html[data-theme="light"] select#expenseMonthFilter option {
         if (error) throw error;
         rootData = loadData(cloud?.data);
         userId = session.user.id;
-        setActiveAccount(localStorage.getItem(`${KEY}:account:${userId}`));
+        localStorage.removeItem(`${KEY}:account:${userId}`);
+        setActiveAccount(null);
         app.style.display = "block";
         auth.style.display = "none";
         if (mobileViewport.matches) animateSectionCards("home");
@@ -2000,11 +2001,6 @@ html[data-theme="light"] select#expenseMonthFilter option {
       const account = accounts.find(item => String(item.id) === id) || accounts[0];
       activeAccountId = account ? String(account.id) : null;
       data = account?.ledger || rootData;
-      if (userId) {
-        const key = `${KEY}:account:${userId}`;
-        if (activeAccountId === null) localStorage.removeItem(key);
-        else localStorage.setItem(key, activeAccountId);
-      }
       renderApp();
       if (refreshAssistant) refreshAccountAssistant();
     }
@@ -2503,14 +2499,21 @@ html[data-theme="light"] select#expenseMonthFilter option {
 
     function totalExpenses() { return data.expenses.reduce((sum, item) => sum + expenseAmountForPeriod(item, "year"), 0); }
 
-    function donutTotalMarkup(total, period) {
+    function renderDonutTotal(element, total, period) {
       const full = money(total);
-      if (full.length <= 14) return `${escapeHtml(full)}<small>${t(period)}</small>`;
-      const formatter = new Intl.NumberFormat(appLocale(), {
-        notation: Math.abs(total) >= 1e15 ? "scientific" : "compact",
-        maximumFractionDigits: 1
-      });
-      return `<span title="${escapeHtml(full)}">${formatter.format(total)} ${currencyForActiveAccount()}</span><small>${t(period)}</small>`;
+      let amount = document.createTextNode(full);
+      if (full.length > 14) {
+        const formatter = new Intl.NumberFormat(appLocale(), {
+          notation: Math.abs(total) >= 1e15 ? "scientific" : "compact",
+          maximumFractionDigits: 1
+        });
+        amount = document.createElement("span");
+        amount.title = full;
+        amount.textContent = `${formatter.format(total)} ${currencyForActiveAccount()}`;
+      }
+      const label = document.createElement("small");
+      label.textContent = t(period);
+      element.replaceChildren(amount, label);
     }
 
     function isExpenseInMonth(item, month) {
@@ -2546,7 +2549,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
       const expenseLabelWord = isEnglish ? "Total expense: " : "Общий расход: ";
       $("#expenseLabelText").textContent = expenseLabelWord;
       $("#expenseTotalLabel").textContent = money(total);
-      $("#expenseDonutTotal").innerHTML = donutTotalMarkup(total, selected === "year" ? "за год" : "за месяц");
+      renderDonutTotal($("#expenseDonutTotal"), total, selected === "year" ? "за год" : "за месяц");
       const list = $("#expenseList");
       if (!filteredExpenses.length) { list.innerHTML = `<div class="empty">${t("Расходов за этот период нет.")}</div>`; } else {
         list.innerHTML = filteredExpenses.map(item => {
@@ -2642,7 +2645,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
       const incomeLabelWord = isEnglish ? "Total income: " : "Общий доход: ";
       $("#incomeLabelText").textContent = incomeLabelWord;
       $("#incomeTotalLabel").textContent = money(total);
-      $("#donutTotal").innerHTML = donutTotalMarkup(total, selected === "year" ? "за год" : "за месяц");
+      renderDonutTotal($("#donutTotal"), total, selected === "year" ? "за год" : "за месяц");
       const list = $("#incomeList");
       if (!filteredIncomes.length) { list.innerHTML = `<div class="empty">${t("Доходов за этот период нет.")}</div>`; } else {
         list.innerHTML = filteredIncomes.map(item => {
