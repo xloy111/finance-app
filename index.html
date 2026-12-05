@@ -950,6 +950,14 @@ html[data-theme="light"] select#expenseMonthFilter option {
   color: var(--text) !important;
 }
 </style>
+<style id="mobile-calendar-month-fix">
+@media (max-width: 760px) {
+  #view-calendar .tool-fields { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+  #view-calendar .tool-fields .field { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+  #view-calendar input[type="month"] { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; margin: 0; -webkit-appearance: none; appearance: none; }
+  #view-calendar input[type="month"]::-webkit-date-and-time-value { min-width: 0; max-width: 100%; margin: 0; text-align: center; }
+}
+</style>
 </head>
 <body>
 <!-- Экран входа -->
