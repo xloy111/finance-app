@@ -1288,7 +1288,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         <!-- Оплата -->
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
-          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="monthly" class="button" style="width: 100%;">Выбрать</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="half_year" class="button" style="width: 100%;">Выбрать</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="yearly" class="button" style="width: 100%;">Выбрать</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="monthly" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="half_year" class="button" style="width: 100%;">Выбрать</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="yearly" class="button" style="width: 100%;">Выбрать</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
           <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки</li><li>Персональные ИИ-советы — 20 в сутки (отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
           <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный тариф 7 дней, после его окончания вам придёт уведомление, что нужно оплатить подписку.</p>
         </section>
@@ -4247,22 +4247,23 @@ html[data-theme="light"] select#expenseMonthFilter option {
  let busy = false;
  for (const button of buttons) button.addEventListener('click', async () => {
    if (busy) return;
+   if (button.dataset.testPlan !== 'monthly') { status.textContent = 'Пока доступен только тест тарифа на 1 месяц.'; return; }
    busy = true;
    buttons.forEach(b => b.disabled = true);
-   status.textContent = 'Проверяем тестовое подключение…';
+   status.textContent = 'Создаём тестовый платёж…';
    try {
      const {data: sessionData, error: sessionError} = await window.supabase.auth.getSession();
      if (sessionError || !sessionData.session) throw new Error('Войдите в аккаунт повторно.');
-     const {data, error} = await window.supabase.functions.invoke('create-test-payment', {
+     const {data, error} = await window.supabase.functions.invoke('create-checkout-test', {
        body: {plan: button.dataset.testPlan},
        headers: {Authorization: 'Bearer ' + sessionData.session.access_token}
      });
      if (error) throw new Error('Ошибка тестового запроса: ' + (error.context?.status || error.message));
-     if (data?.connected === true && data?.mode === 'test') {
-       status.textContent = 'Тестовое подключение успешно. Оплата не выполнена.';
-     } else {
-       status.textContent = 'Ответ получен. Подключение оплаты ещё не подтверждено.';
-     }
+     if (data?.mode !== 'test' || !data.payment_id || !data.confirmation_url) throw new Error('Тестовая ссылка не получена.');
+     const url = new URL(data.confirmation_url);
+     if (url.protocol !== 'https:' || !['yookassa.ru','yoomoney.ru'].some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))) throw new Error('Неожиданный адрес платёжной страницы.');
+     status.textContent = 'Тестовый платёж создан. Переходим на тестовую страницу оплаты.';
+     window.location.assign(url.href);
    } catch (error) { status.textContent = error.message || 'Ошибка подключения.'; }
    finally { busy = false; buttons.forEach(b => b.disabled = false); }
  });
