@@ -1288,6 +1288,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         <!-- Оплата -->
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
+<article class="card"><h2 class="card-title">Тестовый режим оплаты</h2><p id="testSubscriptionInfo" role="status">Статус тестовой подписки пока не загружен.</p><p style="color:var(--muted)">Реальные деньги не списываются. Тестовая подписка не предоставляет платный доступ.</p><button class="button secondary" type="button" id="verifyTestPayment">Проверить тестовый платёж</button></article>
           <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="monthly" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="half_year" class="button" style="width: 100%;">Выбрать</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" data-test-plan="yearly" class="button" style="width: 100%;">Выбрать</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
           <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки</li><li>Персональные ИИ-советы — 20 в сутки (отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
           <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный тариф 7 дней, после его окончания вам придёт уведомление, что нужно оплатить подписку.</p>
@@ -4242,31 +4243,80 @@ html[data-theme="light"] select#expenseMonthFilter option {
  </script>
 <script>
 (() => {
+ const client = window.supabase;
  const buttons = [...document.querySelectorAll('[data-test-plan]')];
  const status = document.getElementById('paymentTestStatus');
+ const info = document.getElementById('testSubscriptionInfo');
+ const refresh = document.getElementById('verifyTestPayment');
  let busy = false;
- for (const button of buttons) button.addEventListener('click', async () => {
+ const marker = uid => 'mf:test-checkout:' + uid;
+ function lock(value) { busy = value; [...buttons, refresh].forEach(b => b.disabled = value); }
+ async function session() {
+   const {data, error} = await client.auth.getSession();
+   if (error || !data.session) throw new Error('Войдите в аккаунт повторно.');
+   return data.session;
+ }
+ async function invoke(name, auth, body = {}) {
+   const {data, error} = await client.functions.invoke(name, {body, headers:{Authorization:'Bearer '+auth.access_token}});
+   if (error) throw new Error('Ошибка тестового запроса: '+(error.context?.status || error.message));
+   if (data?.mode !== 'test') throw new Error('Ожидался тестовый ответ.');
+   return data;
+ }
+ async function loadSubscription(auth) {
+   const {data, error} = await client.from('test_subscriptions').select('plan,paid_until').eq('user_id',auth.user.id).maybeSingle();
+   if (error) { info.textContent = 'Не удалось загрузить тестовую подписку.'; return; }
+   const until = Date.parse(data?.paid_until || '');
+   info.textContent = Number.isFinite(until) ? (until > Date.now() ? 'Тестовая подписка активна до ' : 'Тестовая подписка истекла ') + new Date(until).toLocaleString('ru-RU') : 'Тестовая подписка не активирована.';
+ }
+ async function verify(auth) {
+   status.textContent = 'Проверяем тестовый платёж…';
+   const result = await invoke('verify-checkout-test', auth);
+   if (result.activated === true && result.status === 'succeeded') {
+     sessionStorage.removeItem(marker(auth.user.id));
+     status.textContent = 'Тестовый платёж подтверждён сервером.';
+   } else if (result.status === 'canceled') {
+     sessionStorage.removeItem(marker(auth.user.id));
+     status.textContent = 'Тестовый платёж отменён.';
+   } else { status.textContent = 'Платёж ещё не подтверждён. Повторите проверку позже.'; }
+   await loadSubscription(auth);
+ }
+ async function run(action) {
    if (busy) return;
+   lock(true);
+   try { await action(await session()); }
+   catch (error) { status.textContent = error.message || 'Ошибка подключения.'; }
+   finally { lock(false); }
+ }
+ refresh.addEventListener('click', () => run(verify));
+ for (const button of buttons) button.addEventListener('click', () => {
    if (button.dataset.testPlan !== 'monthly') { status.textContent = 'Пока доступен только тест тарифа на 1 месяц.'; return; }
-   busy = true;
-   buttons.forEach(b => b.disabled = true);
-   status.textContent = 'Создаём тестовый платёж…';
-   try {
-     const {data: sessionData, error: sessionError} = await window.supabase.auth.getSession();
-     if (sessionError || !sessionData.session) throw new Error('Войдите в аккаунт повторно.');
-     const {data, error} = await window.supabase.functions.invoke('create-checkout-test', {
-       body: {plan: button.dataset.testPlan},
-       headers: {Authorization: 'Bearer ' + sessionData.session.access_token}
-     });
-     if (error) throw new Error('Ошибка тестового запроса: ' + (error.context?.status || error.message));
-     if (data?.mode !== 'test' || !data.payment_id || !data.confirmation_url) throw new Error('Тестовая ссылка не получена.');
-     const url = new URL(data.confirmation_url);
-     if (url.protocol !== 'https:' || !['yookassa.ru','yoomoney.ru'].some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))) throw new Error('Неожиданный адрес платёжной страницы.');
-     status.textContent = 'Тестовый платёж создан. Переходим на тестовую страницу оплаты.';
-     window.location.assign(url.href);
-   } catch (error) { status.textContent = error.message || 'Ошибка подключения.'; }
-   finally { busy = false; buttons.forEach(b => b.disabled = false); }
+   run(async auth => {
+     status.textContent = 'Создаём тестовый платёж…';
+     const result = await invoke('create-checkout-test',auth,{plan:'monthly'});
+     if (!result.payment_id || result.saved !== true) throw new Error('Платёж не сохранён.');
+     if (result.status === 'succeeded' || result.status === 'canceled') { await verify(auth); return; }
+     if (result.status !== 'pending' || !result.confirmation_url) { await verify(auth); return; }
+     const url = new URL(result.confirmation_url);
+     if (url.protocol !== 'https:' || url.username || url.password || !['yookassa.ru','yoomoney.ru'].some(d => url.hostname === d || url.hostname.endsWith('.'+d))) throw new Error('Неожиданный адрес платёжной страницы.');
+     sessionStorage.setItem(marker(auth.user.id),'1');
+     status.textContent = 'Переходим на тестовую страницу оплаты.';
+     location.assign(url.href);
+   });
  });
+ async function onOpen() {
+   if (busy) return;
+   const {data} = await client.auth.getSession();
+   if (!data.session) return;
+   await run(async auth => {
+     await loadSubscription(auth);
+     if (sessionStorage.getItem(marker(auth.user.id))) {
+       document.querySelector('[data-view="payment"]')?.click();
+       await verify(auth);
+     }
+   });
+ }
+ document.querySelector('[data-view="payment"]')?.addEventListener('click',onOpen);
+ window.addEventListener('pageshow',onOpen);
 })();
 </script>
 </body>
