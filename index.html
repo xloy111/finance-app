@@ -958,6 +958,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
   #view-calendar input[type="month"]::-webkit-date-and-time-value { min-width: 0; max-width: 100%; margin: 0; text-align: center; }
 }
 </style>
+<style>#trialBadge[hidden]{display:none!important}</style>
 </head>
 <body>
 <!-- Экран входа -->
@@ -1021,6 +1022,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         <span class="brand-icon">✦</span>
         <span>МОИ ФИНАНСЫ</span>
       </div>
+      <button id="trialBadge" type="button" class="button secondary" style="font-size:12px;max-width:48%;white-space:normal" hidden>Проверка подписки…</button>
     </header>
     
     <div class="layout">
@@ -1289,9 +1291,9 @@ html[data-theme="light"] select#expenseMonthFilter option {
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
 <article class="card"><h2 class="card-title">Тестовый режим оплаты</h2><p id="testSubscriptionInfo" role="status">Статус тестовой подписки пока не загружен.</p><p style="color:var(--muted)">Реальные деньги не списываются. Тестовая подписка не предоставляет платный доступ.</p><button class="button secondary" type="button" id="verifyTestPayment">Проверить тестовый платёж</button></article>
-          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — пока не подключён</p><button type="button" data-test-plan="monthly" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — пока не подключён</p><button type="button" data-test-plan="halfyear" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — пока не подключён</p><button type="button" data-test-plan="yearly" class="button" style="width: 100%;">Тест оплаты</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней (тест)</p><button type="button" data-test-plan="monthly" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней (тест)</p><button type="button" data-test-plan="halfyear" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней (тест)</p><button type="button" data-test-plan="yearly" class="button" style="width: 100%;">Тест оплаты</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
           <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки</li><li>Персональные ИИ-советы — 20 в сутки (отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
-          <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный период на 7 дней планируется; пока не активируется.</p>
+          <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный период на 7 дней проверяется в тестовом режиме.</p>
         </section>
 
         <!-- Настройки -->
@@ -1486,6 +1488,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         setActiveAccount(null);
         app.style.display = "block";
         auth.style.display = "none";
+        window.dispatchEvent(new Event("mf-auth-ready"));
         if (mobileViewport.matches) animateSectionCards("home");
       } catch (error) {
         console.error("Ошибка загрузки данных:", error);
@@ -3937,7 +3940,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
       "Предыдущий счёт": "Previous account",
       "Придумайте новый пароль для вашего аккаунта.": "Choose a new password for your account.",
       "Пробный период — 7 дней": "7-day free trial",
-      "Пробный период на 7 дней планируется; пока не активируется.": "The trial lasts 7 days. We will notify you when payment is due.",
+      "Пробный период на 7 дней проверяется в тестовом режиме.": "The 7-day trial is being tested.",
       "Раздел банков и общий контроль балансов": "Bank accounts and balance tracking",
       "Разделы приложения": "App navigation",
       "Расходы за год": "Expenses for the year",
@@ -4262,11 +4265,42 @@ html[data-theme="light"] select#expenseMonthFilter option {
    if (data?.mode !== 'test') throw new Error('Ожидался тестовый ответ.');
    return data;
  }
+ const badge = document.getElementById('trialBadge');
+ let expiredNotice = null;
+ badge.addEventListener('click', () => document.querySelector('[data-view="payment"]')?.click());
  async function loadSubscription(auth) {
-   const {data, error} = await client.from('test_subscriptions').select('plan,paid_until').eq('user_id',auth.user.id).maybeSingle();
-   if (error) { info.textContent = 'Не удалось загрузить тестовую подписку.'; return; }
-   const until = Date.parse(data?.paid_until || '');
-   info.textContent = Number.isFinite(until) ? (until > Date.now() ? 'Тестовая подписка активна до ' : 'Тестовая подписка истекла ') + new Date(until).toLocaleString('ru-RU') : 'Тестовая подписка не активирована.';
+   try {
+     if (!auth.user.email_confirmed_at) throw new Error('Подтвердите почту.');
+     const result = await invoke('start-trial-test', auth);
+     const current = await session();
+     if (current.user.id !== auth.user.id) return;
+     if (typeof result.access_active !== 'boolean') throw new Error('Некорректный статус подписки.');
+     const format = value => new Date(value).toLocaleString('ru-RU');
+     let message;
+     if (result.paid_active === true && result.paid_until) {
+       message = 'Тестовая подписка до ' + format(result.paid_until);
+       badge.textContent = 'Тестовая подписка активна';
+     } else if (result.trial_active === true && result.trial_ends_at) {
+       message = 'Пробный период: осталось дней — ' + result.days_left + '. До ' + format(result.trial_ends_at);
+       badge.textContent = 'Тест: ' + result.days_left + ' дн.';
+     } else if (result.status === 'expired' && !result.access_active) {
+       message = 'Тестовый пробный период завершён. Выберите тариф для тестирования оплаты.';
+       badge.textContent = 'Тест завершён';
+       if (expiredNotice !== auth.user.id) {
+         expiredNotice = auth.user.id;
+         document.querySelector('[data-view="payment"]')?.click();
+       }
+     } else {
+       message = 'Тестовый доступ не активирован.';
+       badge.textContent = 'Нет тестового доступа';
+     }
+     info.textContent = message;
+     badge.hidden = false;
+   } catch (error) {
+     info.textContent = 'Не удалось проверить пробный период: ' + error.message;
+     badge.textContent = 'Статус недоступен';
+     badge.hidden = false;
+   }
  }
  async function verify(auth, paymentId) {
    status.textContent = 'Проверяем тестовый платёж…';
@@ -4320,6 +4354,9 @@ html[data-theme="light"] select#expenseMonthFilter option {
  }
  document.querySelector('[data-view="payment"]')?.addEventListener('click',onOpen);
  window.addEventListener('pageshow',onOpen);
+ window.addEventListener('mf-auth-ready',onOpen);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)onOpen();});
+ setInterval(()=>{if(!document.hidden && document.querySelector('.app').style.display==='block')onOpen();},60000);
 })();
 </script>
 </body>
