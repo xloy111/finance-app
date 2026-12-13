@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -1625,8 +1625,8 @@ html[data-theme="light"] select#expenseMonthFilter option {
         if (revision !== assistantRevision || request !== digestRequestSerial) return;
         if (response?.scope !== scope) throw new Error('Сервер не поддерживает выбранный счёт');
         const tips = response?.digest?.advice;
-        if (!Array.isArray(tips) || tips.length !== 3) throw new Error('Сервер не вернул рекомендации в digest.advice');
-        digestAdvice = tips.slice(0,3).map(String);
+        if (!Array.isArray(tips) || tips.length < 1 || tips.length > 3 || tips.some(tip => typeof tip !== 'string' || !tip.trim())) throw new Error('Сервер не вернул рекомендации в digest.advice');
+        digestAdvice = tips.map(tip => tip.trim());
         digestNotice = response.cached ? 'Сохранённые советы выбранного счёта. Можно обновить вручную.' : 'Советы ИИ по выбранному счёту. Итоги выше относятся к текущему счёту приложения.';
       } catch(e) {
         if (revision !== assistantRevision || request !== digestRequestSerial) return;
