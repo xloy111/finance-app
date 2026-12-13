@@ -1297,10 +1297,10 @@ html[data-theme="light"] select#expenseMonthFilter option {
         <!-- Оплата -->
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
-<article class="card"><h2 class="card-title">Тестовый режим оплаты</h2><p id="testSubscriptionInfo" role="status">Статус тестовой подписки пока не загружен.</p><p style="color:var(--muted)">Реальные деньги не списываются. Тестовая подписка не предоставляет платный доступ.</p><button class="button secondary" type="button" id="verifyTestPayment">Проверить тестовый платёж</button></article>
-          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней (тест)</p><button type="button" data-test-plan="monthly" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней (тест)</p><button type="button" data-test-plan="halfyear" class="button" style="width: 100%;">Тест оплаты</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней (тест)</p><button type="button" data-test-plan="yearly" class="button" style="width: 100%;">Тест оплаты</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
+<article class="card"><h2 class="card-title">Доступ к приложению</h2><p id="testSubscriptionInfo" role="status">Проверяем подписку…</p><p>Предварительная версия для тестового аккаунта. Реальные платежи пока недоступны.</p><div class="button-row"><button class="button" id="startAppTrial" type="button" hidden>Активировать 7 дней бесплатно</button><button class="button secondary" id="verifyTestPayment" type="button">Обновить статус</button></div></article>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="monthly" class="button" style="width: 100%;">Скоро</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="halfyear" class="button" style="width: 100%;">Скоро</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="yearly" class="button" style="width: 100%;">Скоро</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
           <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки (пробный период: 5)</li><li>Персональные ИИ-советы — 20 в сутки (пробный период: 3, отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
-          <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный период на 7 дней проверяется в тестовом режиме.</p>
+          <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Оплата пока недоступна в предварительной версии.</p>
         </section>
 
         <!-- Настройки -->
@@ -1455,18 +1455,41 @@ html[data-theme="light"] select#expenseMonthFilter option {
     // Isolated test integration: the server independently validates the tester.
     const quotaTester = '0ea0e385-c9a5-4b85-9d77-ff9d84577021';
     let aiQuota = null, quotaSerial = 0;
+    let appAccess = false, accessBusy = false;
+    async function refreshAccess(start=false) {
+      if(!userId || accessBusy) return;
+      accessBusy=true; const owner=userId;
+      try {
+        const {data:sub,error}=await window.supabase.rpc(start?'start_app_trial':'app_subscription_status');
+        if(error || !sub) throw new Error('Статус недоступен');
+        if(owner!==userId) return;
+        const next=isQuotaTester() && sub.access_active===true;
+        if(next && !appAccess){
+          const {data:cloud,error:loadError}=await window.supabase.from('user_data').select('data').eq('id',owner).maybeSingle();
+          if(loadError) throw loadError;
+          rootData=loadData(cloud?.data); appAccess=true; setActiveAccount(null,false); showView('home');
+        } else if(!next){ appAccess=false; rootData=loadData(); setActiveAccount(null,false); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(!['view-settings','view-payment'].includes(document.querySelector('.view.active')?.id)) showView('payment'); }
+        const label={not_started:'Активируйте бесплатные 7 дней',trial:'Пробный период активен',paid:'Подписка активна',expired:'Подписка завершена'}[sub.status]||'Статус недоступен';
+        const until=sub.status==='paid'?sub.paid_until:sub.trial_ends_at;
+        document.getElementById('trialBadge').textContent=label;
+        document.getElementById('trialBadge').hidden=false;
+        document.getElementById('testSubscriptionInfo').textContent=label+(until?' · до '+new Date(until).toLocaleString('ru-RU'):'');
+        document.getElementById('startAppTrial').hidden=!isQuotaTester()||sub.status!=='not_started';
+      } catch(e){appAccess=false; rootData=loadData(); setActiveAccount(null,false); showView('payment'); document.getElementById('testSubscriptionInfo').textContent='Не удалось проверить подписку. Повторите проверку.';}
+      finally{accessBusy=false; document.querySelectorAll('.nav-button[data-view]').forEach(b=>b.disabled=!appAccess&&!['payment','settings'].includes(b.dataset.view)); void refreshAIQuota();}
+    }
     const isQuotaTester = () => userId === quotaTester;
-    const aiEndpoint = () => isQuotaTester() ? 'ai-assistant-test' : 'ai-assistant';
-    function quotaBlocked(mode) { return isQuotaTester() && aiQuota?.[mode]?.remaining === 0; }
+    const aiEndpoint = () => 'ai-assistant-v2';
+    function quotaBlocked(mode) { return !appAccess || !aiQuota || aiQuota[mode]?.remaining === 0; }
     function paintQuota() {
       for (const [mode,id,normal] of [['chat','chatQuotaLabel','15 запросов/день'],['digest','digestQuotaLabel','20 в сутки']]) {
         const el = document.getElementById(id); if (!el) continue;
         const q = isQuotaTester() ? aiQuota?.[mode] : null;
         const label = !isQuotaTester() ? normal : q ? `Осталось ${q.remaining} из ${q.limit}` : 'Лимит: проверка сервера';
         if(el.textContent !== label) { el.textContent = label; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate?.([{opacity:.45},{opacity:1}],{duration:220}); }
-        el.title = q ? `Тестовая подписка: ${aiQuota.status === 'expired' ? 'истекла' : aiQuota.status === 'trial' ? 'пробная' : 'активна'}. Сброс: ${new Date(aiQuota.reset_at).toLocaleString()}` : '';
+        el.title = q ? `Подписка: ${aiQuota.status === 'expired' ? 'истекла' : aiQuota.status === 'trial' ? 'пробная' : 'активна'}. Сброс: ${new Date(aiQuota.reset_at).toLocaleString()}` : '';
       }
-      if (isQuotaTester() && aiQuota?.status === 'expired') setChatStatus('Тестовая подписка истекла. Новые запросы недоступны.');
+      if (isQuotaTester() && aiQuota?.status === 'expired') setChatStatus('Подписка истекла. Новые запросы недоступны.');
       setChatBusy(chatBusy);
       const btn=document.getElementById('refreshDigestButton');
       if(btn) btn.disabled=digestLoading || !userId || !digestScope || quotaBlocked('digest');
@@ -1475,8 +1498,8 @@ html[data-theme="light"] select#expenseMonthFilter option {
       const serial=++quotaSerial, owner=userId;
       if(!isQuotaTester()) { aiQuota=null; paintQuota(); return; }
       try {
-        const {data: result,error}=await window.supabase.functions.invoke('ai-assistant-test',{body:{mode:'quota'}});
-        if(error || result?.mode !== 'test' || !result.chat || !result.digest) throw new Error('Quota unavailable');
+        const {data: result,error}=await window.supabase.functions.invoke('ai-assistant-v2',{body:{mode:'quota'}});
+        if(error || result?.mode !== 'preview' || !result.chat || !result.digest) throw new Error('Quota unavailable');
         if(serial!==quotaSerial || owner!==userId) return;
         aiQuota=result;
       } catch(e) { if(serial!==quotaSerial || owner!==userId) return; aiQuota=null; }
@@ -1518,13 +1541,10 @@ html[data-theme="light"] select#expenseMonthFilter option {
           return;
         }
         if (userId === session.user.id) return;
-        const { data: cloud, error } = await window.supabase.from("user_data")
-          .select("data").eq("id", session.user.id).maybeSingle();
-        if (error) throw error;
-        rootData = loadData(cloud?.data);
         userId = session.user.id;
-        localStorage.removeItem(`${KEY}:account:${userId}`);
-        setActiveAccount(null);
+        rootData=loadData(); setActiveAccount(null,false);
+        showView('payment');
+        await refreshAccess();
         app.style.display = "block";
         auth.style.display = "none";
         window.dispatchEvent(new Event("mf-auth-ready"));
@@ -1820,7 +1840,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
       if (cloudSaveFailed) { event.preventDefault(); event.returnValue = ''; }
     });
     function save() {
-      if (!userId || deletingProfile) return;
+      if (!userId || deletingProfile || !appAccess) return;
       const snapshot = { id: userId, data: JSON.parse(JSON.stringify(rootData)) };
       saveQueue = saveQueue.then(async () => {
         const { error } = await window.supabase.from("user_data").upsert(snapshot);
@@ -1950,6 +1970,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
     const mobileViewport = matchMedia("(max-width: 760px)");
 
     function showView(name) {
+      if(!appAccess && !["payment","settings"].includes(name)) name="payment";
       const previous = document.querySelector(".view.active");
       document.querySelectorAll(".view").forEach(view => { view.classList.toggle("active", view.id === `view-${name}`); });
       document.querySelectorAll(".nav-button[data-view]").forEach(button => {
@@ -3981,7 +4002,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
       "Предыдущий счёт": "Previous account",
       "Придумайте новый пароль для вашего аккаунта.": "Choose a new password for your account.",
       "Пробный период — 7 дней": "7-day free trial",
-      "Пробный период на 7 дней проверяется в тестовом режиме.": "The 7-day trial is being tested.",
+      "Оплата пока недоступна в предварительной версии.": "The 7-day trial is being tested.",
       "Раздел банков и общий контроль балансов": "Bank accounts and balance tracking",
       "Разделы приложения": "App navigation",
       "Расходы за год": "Expenses for the year",
@@ -4286,142 +4307,17 @@ html[data-theme="light"] select#expenseMonthFilter option {
     window.addEventListener('mf-auth-ready',()=>void refreshAIQuota());
     document.addEventListener('visibilitychange',()=>{if(!document.hidden && userId) void refreshAIQuota();});
     setInterval(()=>{if(!document.hidden && isQuotaTester()) void refreshAIQuota();},60000);
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(error => console.warn('Service worker:', error)); }
+    
  </script>
 <script>
 (() => {
- const client = window.supabase;
- const buttons = [...document.querySelectorAll('[data-test-plan]')];
- const status = document.getElementById('paymentTestStatus');
- const info = document.getElementById('testSubscriptionInfo');
- const refresh = document.getElementById('verifyTestPayment');
- let busy = false;
- const marker = uid => 'mf:test-checkout:' + uid;
- function lock(value) { busy = value; [...buttons, refresh].forEach(b => b.disabled = value); }
- async function session() {
-   const {data, error} = await client.auth.getSession();
-   if (error || !data.session) throw new Error('Войдите в аккаунт повторно.');
-   return data.session;
- }
- async function invoke(name, auth, body = {}) {
-   const {data, error} = await client.functions.invoke(name, {body, headers:{Authorization:'Bearer '+auth.access_token}});
-   if (error) throw new Error('Ошибка тестового запроса: '+(error.context?.status || error.message));
-   if (data?.mode !== 'test') throw new Error('Ожидался тестовый ответ.');
-   return data;
- }
- const badge = document.getElementById('trialBadge');
- const badgeHome = badge.parentElement;
- const mobileSlot = document.getElementById('mobileSubscriptionSlot');
- const mobileStatusMedia = window.matchMedia('(max-width: 760px)');
- function placeSubscriptionBadge(){
-   const target = mobileStatusMedia.matches ? mobileSlot : badgeHome;
-   if (badge.parentElement !== target) target.appendChild(badge);
- }
- placeSubscriptionBadge();
- mobileStatusMedia.addEventListener('change',placeSubscriptionBadge);
-
- let expiredNotice = null;
- badge.addEventListener('click', () => document.querySelector('[data-view="payment"]')?.click());
- async function loadSubscription(auth) {
-   try {
-     if (!auth.user.email_confirmed_at) throw new Error('Подтвердите почту.');
-     if (auth.user.id === '0ea0e385-c9a5-4b85-9d77-ff9d84577021') {
-       const quota = await invoke('ai-assistant-test', auth, {mode:'quota'});
-       const current = await session();
-       if (current.user.id !== auth.user.id) return;
-       const labels = {paid:'Тестовая подписка активна',trial:'Тестовый пробный период',expired:'Тестовый доступ завершён'};
-       if (!Object.hasOwn(labels, quota.status)) throw new Error('Некорректный статус подписки.');
-       badge.textContent = labels[quota.status];
-       info.textContent = labels[quota.status] + '. ИИ-чат: ' + quota.chat.remaining + ' из ' + quota.chat.limit + '; советы: ' + quota.digest.remaining + ' из ' + quota.digest.limit + '.';
-       badge.hidden = false;
-       return;
-     }
-     const result = await invoke('start-trial-test', auth);
-     const current = await session();
-     if (current.user.id !== auth.user.id) return;
-     if (typeof result.access_active !== 'boolean') throw new Error('Некорректный статус подписки.');
-     const format = value => new Date(value).toLocaleString('ru-RU');
-     let message;
-     if (result.paid_active === true && result.paid_until) {
-       message = 'Тестовая подписка до ' + format(result.paid_until);
-       badge.textContent = 'Тестовая подписка активна';
-     } else if (result.trial_active === true && result.trial_ends_at) {
-       message = 'Пробный период: осталось дней — ' + result.days_left + '. До ' + format(result.trial_ends_at);
-       badge.textContent = 'Тест: ' + result.days_left + ' дн.';
-     } else if (result.status === 'expired' && !result.access_active) {
-       message = 'Тестовый пробный период завершён. Выберите тариф для тестирования оплаты.';
-       badge.textContent = 'Тест завершён';
-       if (expiredNotice !== auth.user.id) {
-         expiredNotice = auth.user.id;
-         document.querySelector('[data-view="payment"]')?.click();
-       }
-     } else {
-       message = 'Тестовый доступ не активирован.';
-       badge.textContent = 'Нет тестового доступа';
-     }
-     info.textContent = message;
-     badge.hidden = false;
-   } catch (error) {
-     info.textContent = 'Не удалось проверить пробный период: ' + error.message;
-     badge.textContent = 'Статус недоступен';
-     badge.hidden = false;
-   }
- }
- async function verify(auth, paymentId) {
-   status.textContent = 'Проверяем тестовый платёж…';
-   const stored = sessionStorage.getItem(marker(auth.user.id));
-   const id = paymentId || (stored && stored !== '1' ? stored : undefined);
-   const result = await invoke('verify-checkout-test', auth, id ? {payment_id:id} : {});
-   if (result.activated === true && result.status === 'succeeded') {
-     sessionStorage.removeItem(marker(auth.user.id));
-     status.textContent = 'Тестовый платёж подтверждён сервером.';
-   } else if (result.status === 'canceled') {
-     sessionStorage.removeItem(marker(auth.user.id));
-     status.textContent = 'Тестовый платёж отменён.';
-   } else { status.textContent = 'Платёж ещё не подтверждён. Повторите проверку позже.'; }
-   await loadSubscription(auth);
- }
- async function run(action) {
-   if (busy) return;
-   lock(true);
-   try { await action(await session()); }
-   catch (error) { status.textContent = error.message || 'Ошибка подключения.'; }
-   finally { lock(false); }
- }
- refresh.addEventListener('click', () => run(auth => verify(auth)));
- for (const button of buttons) button.addEventListener('click', () => {
-   const plan = button.dataset.testPlan;
-   if (!['monthly','halfyear','yearly'].includes(plan)) return;
-   run(async auth => {
-     status.textContent = 'Создаём тестовый платёж…';
-     const result = await invoke('create-checkout-test',auth,{plan});
-     if (!result.payment_id || result.saved !== true || result.plan !== plan) throw new Error('Платёж не сохранён.');
-     sessionStorage.setItem(marker(auth.user.id),result.payment_id);
-     if (result.status === 'succeeded' || result.status === 'canceled') { await verify(auth,result.payment_id); return; }
-     if (result.status !== 'pending' || !result.confirmation_url) { await verify(auth,result.payment_id); return; }
-     const url = new URL(result.confirmation_url);
-     if (url.protocol !== 'https:' || url.username || url.password || !['yookassa.ru','yoomoney.ru'].some(d => url.hostname === d || url.hostname.endsWith('.'+d))) throw new Error('Неожиданный адрес платёжной страницы.');
-     status.textContent = 'Переходим на тестовую страницу оплаты.';
-     location.assign(url.href);
-   });
- });
- async function onOpen() {
-   if (busy) return;
-   const {data} = await client.auth.getSession();
-   if (!data.session) return;
-   await run(async auth => {
-     await loadSubscription(auth);
-     if (sessionStorage.getItem(marker(auth.user.id))) {
-       document.querySelector('[data-view="payment"]')?.click();
-       await verify(auth);
-     }
-   });
- }
- document.querySelector('[data-view="payment"]')?.addEventListener('click',onOpen);
- window.addEventListener('pageshow',onOpen);
- window.addEventListener('mf-auth-ready',onOpen);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)onOpen();});
- setInterval(()=>{if(!document.hidden && document.querySelector('.app').style.display==='block')onOpen();},60000);
+ const badge=document.getElementById('trialBadge'), home=badge.parentElement, mobile=document.getElementById('mobileSubscriptionSlot'), mq=matchMedia('(max-width:760px)');
+ const place=()=>{const target=mq.matches?mobile:home;if(badge.parentElement!==target)target.appendChild(badge);}; place();mq.addEventListener('change',place);
+ badge.addEventListener('click',()=>showView('payment'));
+ document.getElementById('startAppTrial').addEventListener('click',()=>{if(isQuotaTester())void refreshAccess(true);});
+ document.getElementById('verifyTestPayment').addEventListener('click',()=>void refreshAccess());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshAccess();});
+ setInterval(()=>{if(!document.hidden)void refreshAccess();},30000);
 })();
 </script>
 </body>
