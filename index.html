@@ -1469,11 +1469,11 @@ html[data-theme="light"] select#expenseMonthFilter option {
           if(loadError) throw loadError;
           if(owner!==userId) return; rootData=loadData(cloud?.data); appAccess=true; setActiveAccount(null,false); renderDigest(); showView('home');
         } else if(!next){ appAccess=false; rootData=loadData(); setActiveAccount(null,false); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(!['view-settings','view-payment'].includes(document.querySelector('.view.active')?.id)) showView('payment'); }
-        const label={not_started:'Активируйте бесплатные 7 дней',trial:'Пробный период активен',paid:'Подписка активна',expired:'Подписка завершена'}[sub.status]||'Статус недоступен';
+        const label={not_started:'Активируйте бесплатные 7 дней',trial:'Пробный период активен',paid:'Платная подписка активна',expired:'Подписка завершена'}[sub.status]||'Статус недоступен';
         const until=sub.status==='paid'?sub.paid_until:sub.trial_ends_at;
         document.getElementById('trialBadge').textContent=label;
         document.getElementById('trialBadge').hidden=false;
-        document.getElementById('testSubscriptionInfo').textContent=label+(until?' · до '+new Date(until).toLocaleString('ru-RU'):'');
+        document.getElementById('testSubscriptionInfo').textContent=sub.status==='paid' ? 'Платная подписка действует до '+new Date(sub.paid_until).toLocaleString('ru-RU') : label+(until?' · до '+new Date(until).toLocaleString('ru-RU'):'');
         document.getElementById('startAppTrial').hidden=!isQuotaTester()||sub.status!=='not_started';
       } catch(e){appAccess=false; rootData=loadData(); setActiveAccount(null,false); showView('payment'); document.getElementById('testSubscriptionInfo').textContent='Не удалось проверить подписку. Повторите проверку.';}
       finally{accessBusy=false; document.querySelectorAll('.nav-button[data-view]').forEach(b=>b.disabled=!appAccess&&!['payment','settings'].includes(b.dataset.view)); void refreshAIQuota();}
