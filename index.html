@@ -959,7 +959,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
 }
 </style>
 <style>
-#trialBadge[hidden]{display:none!important}
+#trialBadge[hidden],#startAppTrial[hidden]{display:none!important}
 #mobileSubscriptionCard{display:none}
 @media(max-width:760px){
  #mobileSubscriptionCard{display:block;margin-bottom:16px}
@@ -1298,7 +1298,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
 <article class="card"><h2 class="card-title">Доступ к приложению</h2><p id="testSubscriptionInfo" role="status">Проверяем подписку…</p><p>Предварительная версия для тестового аккаунта. Реальные платежи пока недоступны.</p><div class="button-row"><button class="button" id="startAppTrial" type="button" hidden>Активировать 7 дней бесплатно</button><button class="button secondary" id="verifyTestPayment" type="button">Обновить статус</button></div></article>
-          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="monthly" class="button" style="width: 100%;">Скоро</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="halfyear" class="button" style="width: 100%;">Скоро</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="yearly" class="button" style="width: 100%;">Скоро</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="monthly" class="button" style="width: 100%;">Активировать подписку</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="halfyear" class="button" style="width: 100%;">Активировать подписку</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="yearly" class="button" style="width: 100%;">Активировать подписку</button></article></div><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
           <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки (пробный период: 5)</li><li>Персональные ИИ-советы — 20 в сутки (пробный период: 3, отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
           <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Оплата пока недоступна в предварительной версии.</p>
         </section>
@@ -1467,7 +1467,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         if(next && !appAccess){
           const {data:cloud,error:loadError}=await window.supabase.from('user_data').select('data').eq('id',owner).maybeSingle();
           if(loadError) throw loadError;
-          rootData=loadData(cloud?.data); appAccess=true; setActiveAccount(null,false); showView('home');
+          if(owner!==userId) return; rootData=loadData(cloud?.data); appAccess=true; setActiveAccount(null,false); renderDigest(); showView('home');
         } else if(!next){ appAccess=false; rootData=loadData(); setActiveAccount(null,false); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(!['view-settings','view-payment'].includes(document.querySelector('.view.active')?.id)) showView('payment'); }
         const label={not_started:'Активируйте бесплатные 7 дней',trial:'Пробный период активен',paid:'Подписка активна',expired:'Подписка завершена'}[sub.status]||'Статус недоступен';
         const until=sub.status==='paid'?sub.paid_until:sub.trial_ends_at;
@@ -1580,6 +1580,8 @@ html[data-theme="light"] select#expenseMonthFilter option {
     let digestNotice = '';
     let digestRequestSerial = 0;
     function financialDigestSnapshot() {
+      const selected = rootData.bankAccounts.find(a => digestScope === "account:" + String(a.id));
+      const data = selected ? (String(selected.id) === String(rootData.legacyAccountId) ? rootData : selected.ledger || emptyLedger()) : emptyLedger();
       const today = new Date();
       const end = localISODate(today);
       const startWeek = localISODate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6));
@@ -1647,7 +1649,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         const tips = response?.digest?.advice;
         if (!Array.isArray(tips) || tips.length < 1 || tips.length > 3 || tips.some(tip => typeof tip !== 'string' || !tip.trim())) throw new Error('Сервер не вернул рекомендации в digest.advice');
         digestAdvice = tips.map(tip => tip.trim());
-        digestNotice = response.cached ? 'Сохранённые советы выбранного счёта. Можно обновить вручную.' : 'Советы ИИ по выбранному счёту. Итоги выше относятся к текущему счёту приложения.';
+        digestNotice = response.cached ? 'Сохранённые советы выбранного счёта. Можно обновить вручную.' : 'Советы ИИ по выбранному счёту. Итоги выше относятся к выбранному счёту.';
       } catch(e) {
         if (revision !== assistantRevision || request !== digestRequestSerial) return;
         digestNotice = 'Не удалось получить советы ИИ. Итоги операций доступны выше. ' + (e?.message || '');
@@ -1659,7 +1661,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
     }
     document.getElementById('refreshDigestButton').addEventListener('click',()=>maybeGenerateDigest(assistantRevision,true));
 
-    document.getElementById('digestAccountSelect').addEventListener('change', e => { digestScope = e.target.value; digestAdvice = []; digestNotice = ''; maybeGenerateDigest(assistantRevision, false); });
+    document.getElementById('digestAccountSelect').addEventListener('change', e => { digestScope = e.target.value; digestAdvice = []; digestNotice = ''; digestLoading=false; ++digestRequestSerial; renderDigest(); });
 
     let authMode = 'login';
 
@@ -3226,6 +3228,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         if(!tips.length)tips.push('Продолжайте записывать операции регулярно — это сделает анализ точнее.');
         panel.innerHTML=`<article class="card"><h2 class="card-title">Персональные рекомендации</h2><div class="analytics-rows">${tips.slice(0,4).map((tip,i)=>`<div class="analytics-row"><span>${escapeHtml(String(i+1)+'. '+tip).replace(/([\d\s\u00a0\u202f]+(?:[.,]\d+)?)\s*₽/g,(full,num)=>{const n=Number(num.replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?`<strong data-analytics-key="advice:${i}:amount" data-analytics-value="${n}" data-analytics-unit="₽">${full}</strong>`:full;})}</span></div>`).join('')}</div></article>`+note;
       }
+      renderDigest();
       animateAnalyticsCounters();
     }
     document.querySelectorAll('[data-analytics-tab]').forEach(button=>button.addEventListener('click',()=>{
@@ -3830,7 +3833,7 @@ html[data-theme="light"] select#expenseMonthFilter option {
         // Показываем итоги сразу; советы загружаем из кеша либо создаём раз в 7 дней.
         renderDigest();
       }
-      if (userId) maybeGenerateDigest(assistantRevision, false);
+      if (userId && appAccess) renderDigest();
     }
     newChatButton.addEventListener('click', () => {
       if (chatBusy) return;
