@@ -2572,7 +2572,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
     }
 
     function isSubscriptionExpense(item) {
-      return String(item?.name || "").startsWith("Подписка:") || String(item?.name || "").startsWith("Subscription:");
+      return item?.subscriptionId != null || String(item?.name || "").startsWith("Подписка:") || String(item?.name || "").startsWith("Subscription:");
     }
 
     // Ежемесячные подписки учитываются с выбранного месяца до декабря,
