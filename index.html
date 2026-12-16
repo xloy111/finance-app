@@ -975,7 +975,9 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
 #testSubscriptionInfo {line-height:1.55}
 </style><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<style>@media(max-width:760px){.topbar,.sidebar,.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#view-payment .grid{grid-template-columns:1fr!important}#view-payment .button{max-width:100%;white-space:normal}}</style></head>
+<style>@media(max-width:760px){.topbar,.sidebar,.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#view-payment .grid{grid-template-columns:1fr!important}#view-payment .button{max-width:100%;white-space:normal}}</style><style>
+html:not(.sandbox-checkout) :is([data-test-plan],#verifyIsolatedPayment,#paymentTestStatus){display:none!important}
+</style></head>
 <body>
 <!-- Экран входа -->
 <div id="auth-screen" style="display: flex; position: fixed; inset: 0; background: #ffffff; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; color: #171717; padding: 20px; font-family: Arial, Helvetica, sans-serif;">
@@ -1306,10 +1308,10 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
         <!-- Оплата -->
         <section class="view " id="view-payment">
           <h1 class="page-heading">Оплата</h1><p class="page-subtitle">Выберите подходящий тариф.</p>
-<article class="card"><h2 class="card-title">Доступ к приложению</h2><p id="testSubscriptionInfo" role="status">Проверяем подписку…</p><p>Предварительная версия для тестового аккаунта. Реальные платежи пока недоступны.</p><div class="button-row"><button class="button" id="startAppTrial" type="button" hidden>Активировать 7 дней бесплатно</button><button class="button secondary" id="verifyTestPayment" type="button">Обновить статус</button></div></article>
+<article class="card"><h2 class="card-title">Доступ к приложению</h2><p id="testSubscriptionInfo" role="status">Проверяем подписку…</p><p>Реальные платежи пока недоступны.</p><div class="button-row"><button class="button" id="startAppTrial" type="button" hidden>Активировать 7 дней бесплатно</button><button class="button secondary" id="verifyTestPayment" type="button">Обновить статус</button></div></article>
           <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">1 месяц</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Оплата каждый месяц</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="monthly" class="button" style="width: 100%;">Тестовая оплата</button></article><article class="card" style="text-align: center; border-color: var(--accent);"><h2 class="card-title" style="justify-content: center;">6 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">2490 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="halfyear" class="button" style="width: 100%;">Тестовая оплата</button></article><article class="card" style="text-align: center;"><h2 class="card-title" style="justify-content: center;">12 месяцев</h2><p style="font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0;">4990 ₽</p><p style="color: var(--muted); font-size: 13px; margin-bottom: 8px;">Выгоднее на 15%</p><p style="color: var(--accent); font-size: 13px; margin-bottom: 16px;">Пробный период — 7 дней</p><button type="button" disabled data-test-plan="yearly" class="button" style="width: 100%;">Тестовая оплата</button></article></div><p id="isolatedPaymentInfo">Тестовая оплата не меняет рабочую подписку.</p><button class="button secondary" id="verifyIsolatedPayment" disabled type="button">Проверить тестовый платёж</button><p id="paymentTestStatus" role="status" aria-live="polite" style="color:var(--muted);overflow-wrap:anywhere"></p>
           <article class="card" style="margin-top: 16px;"><h2 class="card-title">Что входит в подписку</h2><ul style="color: var(--muted); line-height: 1.8; padding-left: 20px;"><li>Анализ доходов, расходов и накоплений</li><li>Чат с ИИ — 15 запросов в сутки (пробный период: 5)</li><li>Персональные ИИ-советы — 20 в сутки (пробный период: 3, отдельный лимит)</li><li>Неограниченное количество целей, задач и счетов</li><li>Раздел банков и общий контроль балансов</li><li>Регулярные платежи и напоминания</li><li>Синхронизация данных между устройствами</li><li>Все будущие обновления приложения</li></ul></article>
-          <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Оплата пока недоступна в предварительной версии.</p>
+          <p class="trial-note" style="margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 13px;">Пробный период можно активировать один раз.</p>
         </section>
 
         <!-- Настройки -->
@@ -1461,8 +1463,12 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
     let activeAccountId = null;
     let saveQueue = Promise.resolve();
     let assistantRevision = 0;
-    // Isolated test integration: the server independently validates the tester.
-    const quotaTester = '0ea0e385-c9a5-4b85-9d77-ff9d84577021';
+    let enabledOwner = null, checkoutOwner = null;
+    function applyAccessFlags(sub) {
+      enabledOwner = sub?.access_enabled === true ? userId : null;
+      checkoutOwner = enabledOwner && sub?.test_checkout === true ? userId : null;
+      document.documentElement.classList.toggle('sandbox-checkout', !!checkoutOwner);
+    }
     let aiQuota = null, quotaSerial = 0;
     let pendingTrial=false,pendingStatus=false; let appAccess = false, accessBusy = false;
     async function refreshAccess(start=false) {
@@ -1478,7 +1484,8 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
         const sub=state?.subscription;
         if(error || !sub) throw new Error('Статус недоступен');
         if(owner!==userId) return;
-        const next=isQuotaTester() && sub.access_active===true;
+        applyAccessFlags(sub);
+        const next=accessEnabled() && sub.access_active===true;
         const readSerial=++quotaSerial;
         if(!next || aiQuota?.status!==sub.status) aiQuota=null;
         if(next && !appAccess){
@@ -1488,38 +1495,38 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
          } else if(!next && appAccess){ appAccess=false;assistantRevision++;chatLoadRevision++;chatHistory=[];chatConversations.replaceChildren();drawChat(); rootData=loadData(); setActiveAccount(null,false); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(!['view-settings','view-payment'].includes(document.querySelector('.view.active')?.id)) showView('payment'); }
         if(readSerial===quotaSerial) aiQuota=next && state.quotas ? {...state.quotas,status:sub.status,reset_at:state.reset_at} : null;
         paintQuota();
-        const label=!isQuotaTester()?'Доступ пока ограничен':sub.test_access?'Тестовый доступ активен':{not_started:'Активируйте бесплатные 7 дней',trial:'Пробный период активен',paid:'Платная подписка активна',expired:'Подписка завершена'}[sub.status]||'Статус недоступен';
+        const label=!accessEnabled()?'Доступ пока ограничен':sub.test_access?'Тестовый доступ активен':{not_started:'Активируйте бесплатные 7 дней',trial:'Пробный период активен',paid:'Платная подписка активна',expired:'Подписка завершена'}[sub.status]||'Статус недоступен';
         const until=sub.status==='paid'?sub.paid_until:sub.trial_ends_at;
         document.getElementById('trialBadge').textContent=label;
         document.getElementById('trialBadge').hidden=false;
-        document.getElementById('testSubscriptionInfo').textContent=!isQuotaTester()?'Доступ пока открыт только для тестового аккаунта.':next ?
+        document.getElementById('testSubscriptionInfo').textContent=!accessEnabled()?'Доступ к приложению пока ограничен.':next ?
           (sub.test_access?'Тестовый доступ':sub.status==='trial'?'Пробный доступ':'Подписка')+' до '+new Date(until).toLocaleString('ru-RU') :
-          (sub.status==='not_started'?'Начните бесплатные 7 дней или выберите тариф.':'Доступ завершён. Выберите тариф, чтобы снова открыть все разделы.')+' Сейчас доступны только оплата и настройки.';
-        document.getElementById('startAppTrial').hidden=!isQuotaTester()||sub.status!=='not_started';
-      } catch(e){appAccess=false;aiQuota=null;quotaSerial++;document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.getElementById('trialBadge').textContent='Статус недоступен';document.getElementById('startAppTrial').hidden=true;rootData=loadData(); setActiveAccount(null,false); showView('payment'); document.getElementById('testSubscriptionInfo').textContent='Не удалось проверить подписку. Повторите проверку.';}
+          (sub.status==='not_started'?'Активируйте бесплатный доступ на 7 дней.':'Срок доступа истёк. Данные сохранены.')+' Сейчас доступны только оплата и настройки.';
+        document.getElementById('startAppTrial').hidden=!accessEnabled()||sub.status!=='not_started';
+      } catch(e){applyAccessFlags(null);appAccess=false;aiQuota=null;quotaSerial++;document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.getElementById('trialBadge').textContent='Статус недоступен';document.getElementById('startAppTrial').hidden=true;rootData=loadData(); setActiveAccount(null,false); showView('payment'); document.getElementById('testSubscriptionInfo').textContent='Не удалось проверить подписку. Повторите проверку.';}
       finally{document.documentElement.classList.toggle('access-open',appAccess);accessBusy=false; document.querySelectorAll('.nav-button[data-view]').forEach(b=>b.disabled=!appAccess&&!['payment','settings'].includes(b.dataset.view));
         if(pendingTrial||pendingStatus){const trial=pendingTrial;pendingTrial=pendingStatus=false;void refreshAccess(trial);}
       }
     }
-    const isQuotaTester = () => userId === quotaTester;
+    const accessEnabled = () => !!userId && userId === enabledOwner;
     const aiEndpoint = () => 'ai-assistant-v2';
     function quotaBlocked(mode) { return !appAccess || !aiQuota || aiQuota[mode]?.remaining === 0; }
     function paintQuota() {
       for (const [mode,id] of [['chat','chatQuotaLabel'],['digest','digestQuotaLabel']]) {
         const el = document.getElementById(id); if (!el) continue;
-        const q = isQuotaTester() ? aiQuota?.[mode] : null;
+        const q = accessEnabled() ? aiQuota?.[mode] : null;
         const label = q ? `Осталось ${q.remaining} из ${q.limit}` : 'Лимит: проверка сервера';
         if(el.textContent !== label) { el.textContent = label; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate?.([{opacity:.45},{opacity:1}],{duration:220}); }
         el.title = q ? `Подписка: ${aiQuota.status === 'expired' ? 'истекла' : aiQuota.status === 'trial' ? 'пробная' : 'активна'}. Сброс: ${new Date(aiQuota.reset_at).toLocaleString()}` : '';
       }
-      if (isQuotaTester() && aiQuota?.status === 'expired') setChatStatus('Подписка истекла. Новые запросы недоступны.');
+      if (accessEnabled() && aiQuota?.status === 'expired') setChatStatus('Подписка истекла. Новые запросы недоступны.');
       setChatBusy(chatBusy);
       const btn=document.getElementById('refreshDigestButton');
       if(btn) btn.disabled=digestLoading || !userId || !digestScope || quotaBlocked('digest');
     }
     async function refreshAIQuota() {
       const serial=++quotaSerial, owner=userId;
-      if(!appAccess || !isQuotaTester()) { aiQuota=null; paintQuota(); return; }
+      if(!appAccess || !accessEnabled()) { aiQuota=null; paintQuota(); return; }
       try {
         const {data: result,error}=await window.supabase.functions.invoke('ai-assistant-v2',{body:{mode:'quota'}});
         if(error || result?.mode !== 'preview' || !result.chat || !result.digest) throw new Error('Quota unavailable');
@@ -1679,7 +1686,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
         console.error('Ошибка ИИ-сводки',e);
       } finally {
         if (revision === assistantRevision && request === digestRequestSerial) { digestLoading = false; renderDigest(); }
-        if(isQuotaTester()) void refreshAIQuota();
+        if(accessEnabled()) void refreshAIQuota();
       }
     }
     document.getElementById('refreshDigestButton').addEventListener('click',()=>maybeGenerateDigest(assistantRevision,true));
@@ -3942,7 +3949,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
       } catch (error) {
         console.error('Ошибка ИИ/истории:', error);
         if (revision === assistantRevision) setChatStatus(error.message === 'Daily limit reached' ? 'Дневной лимит исчерпан.' : error.message === 'Subscription required' ? 'Подписка истекла.' : 'Ошибка сохранения или ответа ИИ. Проверь Supabase и повтори попытку.');
-      } finally { if (revision === assistantRevision) setChatBusy(false); if(isQuotaTester()) void refreshAIQuota(); }
+      } finally { if (revision === assistantRevision) setChatBusy(false); if(accessEnabled()) void refreshAIQuota(); }
     }
     sendChatButton.addEventListener('click', sendChat);
     chatInput.addEventListener('keydown', event => {
@@ -4028,7 +4035,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
       "Предыдущий счёт": "Previous account",
       "Придумайте новый пароль для вашего аккаунта.": "Choose a new password for your account.",
       "Пробный период — 7 дней": "7-day free trial",
-      "Оплата пока недоступна в предварительной версии.": "The 7-day trial is being tested.",
+      "Пробный период можно активировать один раз.": "The 7-day trial is being tested.",
       "Раздел банков и общий контроль балансов": "Bank accounts and balance tracking",
       "Разделы приложения": "App navigation",
       "Расходы за год": "Expenses for the year",
@@ -4340,7 +4347,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
  const badge=document.getElementById('trialBadge'), home=badge.parentElement, mobile=document.getElementById('mobileSubscriptionSlot'), mq=matchMedia('(max-width:760px)');
  const place=()=>{const target=mq.matches?mobile:home;if(badge.parentElement!==target)target.appendChild(badge);}; place();mq.addEventListener('change',place);
  badge.addEventListener('click',()=>showView('payment'));
- document.getElementById('startAppTrial').addEventListener('click',()=>{if(isQuotaTester())void refreshAccess(true);});
+ document.getElementById('startAppTrial').addEventListener('click',()=>{if(accessEnabled())void refreshAccess(true);});
  document.getElementById('verifyTestPayment').addEventListener('click',()=>void refreshAccess());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshAccess();});
  setInterval(()=>{if(!document.hidden)void refreshAccess();},30000);
@@ -4359,7 +4366,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
  function lock(value) { busy = value; [...buttons, refresh].forEach(b => b.disabled = value); }
  async function session() {
    const {data, error} = await client.auth.getSession();
-   if (error || !data.session || data.session.user.id !== quotaTester) throw new Error('Войдите в аккаунт повторно.');
+   if (error || !data.session || data.session.user.id !== checkoutOwner) throw new Error('Войдите в аккаунт повторно.');
    return data.session;
  }
  async function invoke(name, auth, body = {}) {
@@ -4410,7 +4417,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
  async function onOpen() {
    if (busy) return;
    const {data} = await client.auth.getSession();
-   if (!data.session || data.session.user.id !== quotaTester) return;
+   if (!data.session || data.session.user.id !== checkoutOwner) return;
    buttons.forEach(b=>b.disabled=false); refresh.disabled=false;
    await run(async auth => {
 
@@ -4422,6 +4429,7 @@ html:not(.access-open) .view:not(#view-settings):not(#view-payment),
  }
  document.querySelector('[data-view="payment"]')?.addEventListener('click',onOpen);
  window.addEventListener('pageshow',onOpen);
+ window.addEventListener('mf-auth-ready',onOpen);
 })();
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol==="https:") window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{}));</script></body>
